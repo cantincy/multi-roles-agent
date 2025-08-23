@@ -42,7 +42,7 @@ async def invoke(query: Query):
     except Exception as e:
         return {
             "code": "1",
-            "message": f"error: {e}"
+            "message": f"error: {str(e)}"
         }
 
 

@@ -7,7 +7,7 @@ from langgraph.constants import END, START
 from langgraph.graph import StateGraph
 
 from config import Config
-from multi_roles_web import prompt
+from prompt import YING_SYSTEM_PROMPT, YI_MASTER_SYSTEM_PROMPT
 from state import AgentState, Role
 
 
@@ -45,9 +45,9 @@ class Agent:
             embedding_function=self.embedding_function
         )
 
-        self.ying_model = Model(prompt.YING_SYSTEM_PROMPT)
+        self.ying_model = Model(YING_SYSTEM_PROMPT)
 
-        self.yi_model = Model(prompt.YI_MASTER_SYSTEM_PROMPT)
+        self.yi_model = Model(YI_MASTER_SYSTEM_PROMPT)
 
         def retrieve_memory(state: AgentState):
             message = state["messages"][-1]
